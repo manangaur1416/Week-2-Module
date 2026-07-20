@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main() {
+    int N;
+
+    // Input number of players
+    scanf("%d", &N);
+
+    int score[N];
+
+    // Input player scores
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &score[i]);
+    }
+
+    // Selection Sort
+    for (int i = 0; i < N - 1; i++) {
+        int min = i;
+
+        for (int j = i + 1; j < N; j++) {
+            if (score[j] < score[min]) {
+                min = j;
+            }
+        }
+
+        // Swap
+        int temp = score[i];
+        score[i] = score[min];
+        score[min] = temp;
+    }
+
+    // Print sorted scores
+    for (int i = 0; i < N; i++) {
+        printf("%d ", score[i]);
+    }
+
+    return 0;
+}
